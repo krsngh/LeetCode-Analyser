@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <main class="container">
+        <section class="search-section">
+            <div class="search-copy">
+                <p class="kicker">leetcode integrity check</p>
+                <h1>Check a profile.</h1>
+                <p class="search-note">Paste a username or full profile URL. The report focuses only on solving stats, suspicious patterns, and recent accepted submissions.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="username-input" placeholder="leetcode.com/u/username" autocomplete="off">
+                <div id="loader" style="display:none;" class="spinner">running analysis...</div>
+                <div id="error-box" style="display:none;" class="error-alert"></div>
+            </div>
+        </section>
+
+        <div id="dashboard" style="display:none;">
+            <div class="stats-grid">
+                <div class="lc-card text-center"><div class="stat-label">Total</div><div id="val-total" class="stat-value">0</div></div>
+                <div class="lc-card text-center"><div class="stat-label">Easy</div><div id="val-easy" class="stat-value diff-easy">0</div></div>
+                <div class="lc-card text-center"><div class="stat-label">Medium</div><div id="val-medium" class="stat-value diff-medium">0</div></div>
+                <div class="lc-card text-center"><div class="stat-label">Hard</div><div id="val-hard" class="stat-value diff-hard">0</div></div>
+            </div>
+
+            <div class="analytics-row">
+                <div class="lc-card">
+                    <h2>Integrity</h2>
+                    <div class="integrity-score-row">
+                        <span id="integrity-score">100</span>
+                        <span class="integrity-total">/100</span>
+                    </div>
+                    <div id="integrity-status" class="integrity-status"></div>
+                    <details open id="flags-details" class="flags-panel">
+                        <summary>Suspicious flags</summary>
+                        <div id="flags-box"></div>
+                    </details>
+                </div>
+
+                <div class="lc-card gauge-card">
+                    <h2>Readiness</h2>
+                    <div id="gauge-container"></div>
+                </div>
+
+                <div class="lc-card">
+                    <h2>Topic signal</h2>
+                    <div class="list-block">
+                        <div class="list-title">Strengths</div>
+                        <div id="strengths-box"></div>
+                    </div>
+                    <div class="list-block">
+                        <div class="list-title">Needs work</div>
+                        <div id="weaknesses-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="recent-acs">
+                <div class="section-head">
+                    <h2>Recent accepted submissions</h2>
+                </div>
+                <div id="acs-list"></div>
+            </section>
+
+            <section class="mock-launch">
+                <div class="section-head">
+                    <h2>Mock interview</h2>
+                    <p>Pick a medium problem from the prep pool and start a 45 minute timer.</p>
+                </div>
+                <button id="btn-start-mock" class="btn btn-primary">Start</button>
+            </section>
+        </div>
+
+        <div id="mock-view" style="display:none;">
+            <section class="mock-shell">
+                <div class="section-head">
+                    <h2>Technical screener</h2>
+                    <p>Single-problem timed round.</p>
+                </div>
+
+                <div class="lc-card mock-card">
+                    <div class="mock-label">Selected problem</div>
+                    <a id="mock-prob-link" href="#" target="_blank" class="mock-problem">--</a>
+                    <div style="margin-top: 12px;"><span class="pill pill-medium">Medium</span></div>
+                </div>
+
+                <div class="timer-box">
+                    <div class="timer-label">Time remaining</div>
+                    <div id="mock-clock">45 : 00</div>
+                </div>
+
+                <button id="btn-end-mock" class="btn btn-danger">Back to dashboard</button>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
