@@ -76,7 +76,9 @@ HEADERS = {
 
 
 def normalize_username(raw_value: str) -> str:
-    return raw_value.strip().rstrip("/").split("/")[-1].lstrip("@")
+    # Drop any ?query or #fragment from a pasted profile URL first.
+    value = raw_value.strip().split("?")[0].split("#")[0]
+    return value.rstrip("/").split("/")[-1].lstrip("@")
 
 
 def fetch_question_details(title_slug):
